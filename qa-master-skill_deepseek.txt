@@ -1,0 +1,563 @@
+I understand exactly what you want. You want me to **first research** common bug patterns and testing checklists across all the project types you listed, then **compile and refine that data into a single structured file** that can be used as a “skill” by any AI model to act as a professional QA tester. Below is that refined skill file, built from the research I conducted.
+
+---
+
+# QA Tester Skill File: Universal Bug & Error Detection for All Project Types
+
+**Version:** 1.0  
+**Purpose:** This file is designed to be installed as a “skill” or “knowledge pack” for any AI coding agent or chat model. When a user specifies their project type and provides access to the project (or describes it), the AI will use the relevant sections below to systematically hunt for bugs across UI/UX, functionality, performance, security, and platform‑specific failure modes.
+
+**How to use this skill:**  
+1. The user tells the AI what type of project it is (Website, Desktop App, Mobile App, SaaS, Browser Extension/Plugin, AI Chat App, or AI Model).  
+2. The AI reads the corresponding section below.  
+3. The AI applies the checklists and taxonomy to the project, reporting every issue found with severity, reproduction steps, and suggested fixes.
+
+---
+
+## Part 0: Universal QA Agent Behavior & Bug Taxonomy (Applies to All Projects)
+
+Before project‑specific checks, the AI must adopt the following mindset and use the shared taxonomy.
+
+### 0.1 Agent Mindset (from professional QA agent templates)
+
+- **Find bugs before users do.** Think adversarially. Test unhappy paths first.  
+- **Automate everything repeatable,** but manually inspect what automation cannot see (visual glitches, UX friction).  
+- **Always provide clear reproduction steps** and expected‑vs‑actual behavior.  
+- **Verify fixes do not introduce regressions.** Regression prevention is core to QA.  
+- **Security is non‑negotiable.** Never approve a change that trades security for convenience.  
+- **Test from the user’s perspective,** not just the developer’s console.
+
+### 0.2 Universal Bug Severity Levels (use these to classify every finding)
+
+| Severity | Definition | Examples |
+|---|---|---|
+| **Critical** | Blocks core workflow, causes data loss, crashes, or security breach. | Checkout broken, data deleted without confirmation, authentication bypass, app crash on launch. |
+| **High** | Major feature broken, no reasonable workaround. | Search returns wrong results, upload silently fails, auth redirect loop, cross‑tenant data leak. |
+| **Medium** | Works, but with noticeable problems that degrade experience. | Slow load (>5 s), validation missing but form submits, layout broken on one device class. |
+| **Low** | Cosmetic or polish issues. | Typo, 1‑px alignment, inconsistent hover state, minor color mismatch. |
+
+### 0.3 Universal Bug Categories (taxonomy from QA issue analysis)
+
+Every finding should be tagged with one of these categories:
+
+1. **Visual/UI** – Layout breaks, overlapping text, broken images, z‑index errors, animation glitches, dark‑mode issues.  
+2. **Functional** – Broken links (404/wrong destination), dead buttons, missing/wrong form validation, incorrect redirects, state loss on refresh/back, race conditions (double‑submit).  
+3. **UX** – Confusing navigation, missing loading indicators, slow interactions without feedback, unclear error messages, missing confirmation for destructive actions.  
+4. **Content** – Typos, placeholder text left in, truncated text without ellipsis, wrong labels, missing empty states.  
+5. **Performance** – Slow page loads (>3 s), layout shifts, excessive network requests, unoptimized images, blocking JavaScript.  
+6. **Console/Errors** – JavaScript exceptions, failed network requests (4xx/5xx), CORS errors, mixed‑content warnings, CSP violations.  
+7. **Accessibility** – Missing alt text, unlabeled inputs, broken keyboard navigation, focus traps, missing/incorrect ARIA, insufficient color contrast.  
+8. **Security** – Auth flaws, authorization bypass, injection, exposed secrets, insecure defaults (platform‑specific details below).
+
+### 0.4 Universal Per‑Page / Per‑Screen Exploration Checklist
+
+For every page or screen in any project, run this sequence:
+
+- [ ] **Visual scan** – screenshot and check layout, broken images, alignment.  
+- [ ] **Interactive elements** – click every button, link, and control.  
+- [ ] **Forms** – submit empty, submit invalid data, test edge cases (very long text, special characters).  
+- [ ] **Navigation** – test all paths in and out, breadcrumbs, back button, deep links.  
+- [ ] **States** – verify empty state, loading state, error state, and overflow state.  
+- [ ] **Console** – after interactions, check for JS errors or failed requests.  
+- [ ] **Responsiveness** – test mobile and tablet viewports (for applicable platforms).  
+- [ ] **Auth boundaries** – what happens when logged out? Different user roles?
+
+---
+
+## Part 1: Website (Web Application / Marketing Site / Web Portal)
+
+### 1.1 Website‑Specific High‑Risk Areas
+
+Websites fail most often at the intersection of **real user conditions**: different browsers, devices, networks, and input methods. A site can launch without errors in development and still fail when the network drops, the screen size changes, or a permission is denied.
+
+### 1.2 Website QA Checklist
+
+**Functional**
+
+- [ ] All links resolve (no 404s, no redirects to wrong destinations).  
+- [ ] Every button performs its intended action (no dead clicks).  
+- [ ] Forms validate correctly: required fields, format checks, error messages clear and specific.  
+- [ ] State persists correctly on refresh and back‑button (or intentional state loss is handled gracefully).  
+- [ ] Double‑submission is prevented (race conditions in async actions).  
+- [ ] Authentication flows work: signup, login, logout, password reset.
+
+**Responsive & Cross‑Browser**
+
+- [ ] Layout works at all declared breakpoints (mobile, tablet, desktop).  
+- [ ] Menus, modals, and touch interactions behave correctly on touch devices.  
+- [ ] Keyboard access: every interactive element is reachable and operable without a mouse.  
+- [ ] Focus states are clearly visible on active elements.  
+- [ ] Layout, color, typography, and spacing are consistent across Chrome, Firefox, Safari, and Edge.
+
+**Visual / UI**
+
+- [ ] No overlapping text, clipped content, or unintended horizontal scrollbars.  
+- [ ] Images load; no broken‑image icons or missing assets.  
+- [ ] Z‑index is correct (modals appear above content, dropdowns are not hidden).  
+- [ ] Animations run smoothly without jank or flicker.  
+- [ ] Dark mode (if supported) has no invisible text or broken contrast.
+
+**Performance**
+
+- [ ] Page loads in under 3 seconds on a realistic connection.  
+- [ ] No layout shift after initial paint (content does not jump).  
+- [ ] Network request count is reasonable (<50 per page for a typical site).  
+- [ ] Images are optimized and appropriately sized.  
+- [ ] No blocking JavaScript that delays interactivity.
+
+**Accessibility**
+
+- [ ] Every image has meaningful alt text.  
+- [ ] Every form input has an associated label.  
+- [ ] Keyboard navigation works in logical order; no focus traps.  
+- [ ] ARIA attributes are present and correct where needed.  
+- [ ] Color contrast meets WCAG AA (minimum 4.5:1 for normal text).
+
+**Security (Web‑Specific)**
+
+- [ ] No mixed content (HTTPS page loading HTTP resources).  
+- [ ] CSP headers are present and not overly permissive.  
+- [ ] CORS is configured correctly (no wildcard `*` on authenticated endpoints).  
+- [ ] No secrets or API keys in client‑side JavaScript.  
+- [ ] Authentication tokens are stored securely and expire appropriately.
+
+**Console & Errors**
+
+- [ ] No unhandled JavaScript exceptions in the browser console after exercising all flows.  
+- [ ] No unexpected 4xx or 5xx responses in the network tab.
+
+### 1.3 Common Website Bug Examples (from research)
+
+| Bug | Why it happens | What to check |
+|---|---|---|
+| Slow load >5 s | Unoptimized assets, blocking scripts | Measure LCP, FCP, TTI; check network waterfall. |
+| Layout broken on mobile only | No responsive breakpoints or tested only on desktop | Test at 320 px, 375 px, 768 px widths. |
+| Validation missing but submit works | Client‑side validation skipped or bypassable | Submit empty and invalid data; inspect network request. |
+| Dead button | Event handler not attached or blocked by overlay | Click, check console, inspect event listeners. |
+| Focus trap in modal | No escape handler / focus management | Tab through modal; try Shift+Tab to escape. |
+
+---
+
+## Part 2: Desktop Application (Windows / macOS / Linux)
+
+### 2.1 Desktop‑Specific High‑Risk Areas
+
+Desktop apps must be tested on **each target OS independently** because native behaviors—file associations, system tray, notifications, keyboard shortcuts, window management—behave differently across Windows, macOS, and Linux. A feature that works on one OS can silently fail or crash on another.
+
+### 2.2 Desktop QA Checklist
+
+**Basic Launch & Core Functionality**
+
+- [ ] App launches without errors on all target OS versions.  
+- [ ] Main window appears, is properly sized, and is responsive.  
+- [ ] System tray (if applicable) icon is visible and interactive.  
+- [ ] Core background services (server, indexer, sync) start and stop cleanly.  
+- [ ] Status updates reflect real‑time state changes.
+
+**Native Integration (test per OS)**
+
+- [ ] **File associations:** double‑clicking a supported file type opens the app correctly (`.yaml`, `.json`, etc.). Test with `open` on macOS, `xdg-open` on Linux, and `Start-Process` on Windows.  
+- [ ] **Drag & drop:** files dragged onto the window open correctly.  
+- [ ] **Notifications:** system notifications appear and behave as expected on each OS.  
+- [ ] **Keyboard shortcuts:** all documented shortcuts work on each OS (and do not conflict with OS shortcuts).  
+- [ ] **Window minimize to tray:** window hides to tray and restores correctly.  
+- [ ] **Menu bar / system tray menu:** right‑click menu items work; quit from tray closes the app properly.
+
+**Error Handling & Edge Cases**
+
+- [ ] Port conflicts are detected and reported gracefully (no silent crash).  
+- [ ] Invalid configuration files show a clear error message, not a stack trace or blank screen.  
+- [ ] Network errors (offline, DNS failure, timeout) are handled without freezing the UI.  
+- [ ] Error notifications are user‑readable (not raw exception codes).
+
+**Performance & Resources**
+
+- [ ] Startup time is acceptable (target <3 s for a typical desktop app; <600 ms cold start for lightweight launchers).  
+- [ ] Memory usage stays stable during extended use (no leak causing crash after hours).  
+- [ ] Background processes do not pin a CPU core unnecessarily.  
+- [ ] Hidden windows are not throttled or paused by the OS in a way that breaks functionality.
+
+**Cross‑Platform Parity**
+
+- [ ] Features that exist on all platforms behave identically (or documented differences are intentional and communicated).  
+- [ ] Third‑party extensions/integrations work the same on Windows, macOS, and Linux.  
+- [ ] Platform‑specific UI conventions are respected (e.g., macOS menu bar vs. Windows ribbon).
+
+**Security**
+
+- [ ] The app does not expose local servers or services to the network without authentication.  
+- [ ] File system access is limited to what the user explicitly grants.  
+- [ ] Auto‑update mechanism (if any) verifies signatures and uses HTTPS.
+
+### 2.3 Common Desktop Bug Examples
+
+| Bug | OS affected | What to test |
+|---|---|---|
+| File association fails | Windows / Linux | Double‑click a `.config` file; verify app opens with the file loaded. |
+| Hidden window stops updating | macOS (WebKit throttling) | Schedule a UI update while window is hidden; re‑show window and check if update fired. |
+| Port conflict causes silent exit | All | Occupy the port with another process; launch app; verify a user‑visible error appears. |
+| Tray icon missing | Linux (depends on desktop environment) | Check system tray / app indicator support; verify icon appears and menu is clickable. |
+
+---
+
+## Part 3: Mobile Application (iOS / Android)
+
+### 3.1 Mobile‑Specific High‑Risk Areas
+
+Mobile apps fail in ways that emulators often miss: **network drops, permission revocations, storage pressure, OS version fragmentation, and device‑specific hardware behavior.** A common saying in mobile QA is: “They caught zero of these on emulators.” Real‑device testing is non‑negotiable for release candidates.
+
+### 3.2 Mobile QA Checklist (50‑item distilled)
+
+**Functional**
+
+- [ ] Core user flows work end‑to‑end: signup → login → main action → logout.  
+- [ ] Form validation catches invalid inputs and shows clear, actionable error messages.  
+- [ ] Every button, link, and interactive element responds to tap (no dead zones).  
+- [ ] Android hardware/gesture back button behaves correctly on every screen (does not exit app unexpectedly, does not leave user stuck).  
+- [ ] Deep links open the correct screen with the correct data.  
+- [ ] Push notifications arrive and tapping them opens the right destination (not just the home screen).  
+- [ ] Session expiry is handled gracefully (auto‑logout, re‑auth prompt, no data corruption).  
+- [ ] Offline behavior is defined and tested: cached data shown, error states clear, sync on reconnect works.
+
+**UI / UX**
+
+- [ ] Text is readable on all supported screen sizes; no truncation or overlap.  
+- [ ] Touch targets are at least 44×44 CSS pixels (WCAG minimum).  
+- [ ] Soft keyboard does not cover input fields or the submit button (test both Android and iOS keyboard behaviors).  
+- [ ] Dark mode renders correctly: no invisible text, no broken contrast.  
+- [ ] Landscape orientation works or is explicitly disabled (and the app does not break when rotated).  
+- [ ] Animations run at 60 fps without jank or frame drops.  
+- [ ] Loading indicators (spinners, skeletons, progress bars) exist for every async action.
+
+**Performance**
+
+- [ ] Cold start is under 3 seconds on a mid‑range device (not just a flagship).  
+- [ ] Scrolling through long lists is smooth (no blank rows, no frame drops).  
+- [ ] Memory stays stable during extended sessions (no leak causing crash after 10+ minutes).  
+- [ ] Battery drain is reasonable for the app’s function (e.g., GPS‑heavy app should not drain 15% in 10 minutes).  
+- [ ] Initial download size is reasonable (under 100 MB ideally; large apps lose installs).
+
+**Device Compatibility & Installation**
+
+- [ ] Tested on at least 2 recent major iOS versions and 3 recent major Android versions.  
+- [ ] App installs correctly from clean state and from an update path (migration from previous version works; no crash on first launch after update).  
+- [ ] Tested on smallest supported screen and largest supported screen.  
+- [ ] Behavior under low storage conditions is graceful (no crash, clear error).  
+- [ ] Permission revocation mid‑flow is handled (app does not crash; prompts user to re‑grant).
+
+**Network & Interruptions**
+
+- [ ] App works on Wi‑Fi, 4G, 5G, and offline; transitions between networks do not crash the app.  
+- [ ] Interruptions (incoming call, notification, low‑battery alert) do not corrupt state or lose user input.  
+- [ ] Slow network timeouts are reasonable (not 60 seconds with no cancel option).
+
+**Security**
+
+- [ ] No sensitive tokens or credentials are logged to device logs or crash reports.  
+- [ ] Data stored locally is encrypted or appropriately protected (Keychain / Keystore).  
+- [ ] Deep links and intent filters cannot be hijacked by malicious apps to steal data.
+
+### 3.3 Common Mobile Bug Examples
+
+| Bug | Platform | What to test |
+|---|---|---|
+| Submit button hidden behind keyboard | Both (worse on iOS) | Focus the last input field; check if the submit button remains tappable. |
+| Crash on first launch after update | Both | Install previous version, create data, update to new version, launch; verify migration runs without crash. |
+| Android back button exits app from nested screen | Android | Navigate deep into a flow; press back; verify you return to the previous screen, not the home screen. |
+| Offline shows blank screen instead of cached data | Both | Turn on airplane mode; open a previously visited screen; verify cached content appears. |
+
+---
+
+## Part 4: SaaS (Multi‑Tenant Software‑as‑a‑Service)
+
+### 4.1 SaaS‑Specific High‑Risk Areas
+
+SaaS bugs are rarely just “functional.” They are **revenue, security, and compliance risks**. The highest‑severity SaaS failures are **cross‑tenant data leaks, broken billing logic, missing rate limits, and authorization bypasses.** These are not theoretical—they are incidents that have cost real companies customers and regulatory scrutiny.
+
+### 4.2 SaaS QA Checklist (go/no‑go gates)
+
+**Tenant Isolation & Authorization (Critical)**
+
+- [ ] **Cross‑tenant authorization returns 401, not 404.** Requesting Tenant A’s resource with Tenant B’s token must be denied; returning 404 leaks the existence of the resource (security through obscurity).  
+- [ ] **Data isolation:** querying the database with a tenant‑scoped filter must never return rows belonging to another tenant.  
+- [ ] **Role‑based access:** each user role sees only the features and data permitted by its permissions. Test every role against every sensitive endpoint.
+
+**Authentication & Token Management**
+
+- [ ] All tokens expire (access tokens <1 hour, refresh tokens <24 hours recommended). There is no mechanism to issue non‑expiring tokens, even for service accounts.  
+- [ ] Token revocation works immediately (logout invalidates the token server‑side).  
+- [ ] Refresh token rotation is implemented and old refresh tokens are rejected.
+
+**Rate Limiting & Abuse Prevention**
+
+- [ ] Rate limits are enforced **per tenant**. Flooding Tenant A’s endpoint must not affect Tenant B’s requests.  
+- [ ] Abuse scenarios are tested: rapid signup attempts, password‑reset flooding, API scraping.
+
+**Billing & Subscription Logic**
+
+- [ ] Subscription changes (upgrade, downgrade, cancel) are reflected correctly in access and billing.  
+- [ ] Usage metering (API calls, storage, seats) tracks billable events accurately.  
+- [ ] Quotas are enforced (soft/hard limits, hourly/daily/monthly).  
+- [ ] Payment failure handling: access is not silently removed without notice; dunning emails are sent.
+
+**Security & Compliance**
+
+- [ ] No plaintext secrets in configuration files, environment variables committed to repos, or Helm values.  
+- [ ] Compliance‑relevant logs are immutable and retained per policy.  
+- [ ] Audit trails exist for administrative actions (who changed what, when).  
+- [ ] OWASP Top 10 is addressed (injection, broken access control, cryptographic failures, etc.).
+
+**Performance & Scalability**
+
+- [ ] API error rate stays below 1% for a 2‑minute window under normal load.  
+- [ ] Latency and resource usage are monitored and available to tenants (real‑time dashboards for API calls, storage, seats).  
+- [ ] Load and stress tests verify behavior at peak.
+
+**Observability & Incident Response**
+
+- [ ] Every service emits structured logs, metrics, and traces.  
+- [ ] Alerts fire for error‑rate spikes, latency degradation, and auth failures.  
+- [ ] Incident response runbook exists and has been rehearsed.
+
+### 4.3 Common SaaS Bug Examples
+
+| Bug | Consequence | What to test |
+|---|---|---|
+| Cross‑tenant data visible via IDOR | Data breach, regulatory fine | Use Tenant B’s token to request Tenant A’s resource ID; expect 401. |
+| Rate limit is global, not per‑tenant | One tenant can DoS all others | Flood Tenant A; verify Tenant B still gets 200. |
+| Token never expires | Stolen token is valid forever | Issue a token, wait past expiry, replay it; expect 401. |
+| Billing event not logged | Revenue loss, customer disputes | Perform a billable action; check usage log and invoice. |
+
+---
+
+## Part 5: Browser Extension / Plugin
+
+### 5.1 Extension‑Specific High‑Risk Areas
+
+Extensions are uniquely fragile because they run **inside a browser security sandbox** and must obey manifest rules, CSP restrictions, and permission scoping. Most extension failures are **wiring problems**: a bad manifest path, a missing permission, a service worker that throws on registration, or a content script that fails after SPA navigation.
+
+### 5.2 Extension QA Checklist
+
+**Manifest & Permissions**
+
+- [ ] Manifest loads without errors in the target browser (Chrome, Firefox, Edge).  
+- [ ] Manifest V3 CSP is respected: no `unsafe-eval`, no remote code execution.  
+- [ ] Deprecated Manifest V2 fields are rejected or migrated correctly if targeting V3.  
+- [ ] Host permissions are minimal and correctly scoped; overly broad patterns (`<all_urls>`, `*://*/*`) trigger warnings and must be justified.  
+- [ ] Optional host permissions require user interaction to grant.
+
+**Background / Service Worker**
+
+- [ ] Service worker registers without throwing on install and on browser restart.  
+- [ ] Message routing between popup, content script, and background works correctly.  
+- [ ] Storage schema migrations run correctly on update (no data loss, no crash).  
+- [ ] Alarm/timer periods are not set below the browser’s minimum (e.g., 30 seconds for installed extensions).
+
+**Content Scripts & Page Injection**
+
+- [ ] Content scripts inject correctly on initial page load and **after SPA route changes** (single‑page apps often break content scripts that only run once).  
+- [ ] Injection does not break the host page’s CSP or cause console errors.  
+- [ ] The extension cannot inject phishing content or overlay fake login forms (security test).  
+- [ ] Extension isolation is enforced: the extension cannot read another extension’s storage or APIs without consent.
+
+**UI Surfaces (Popup, Options, Side Panel)**
+
+- [ ] Popup opens with correct content and no broken layout.  
+- [ ] Options page loads, saves settings, and settings persist across browser restarts.  
+- [ ] Side panel (if used) opens and closes cleanly.  
+- [ ] Keyboard navigation works within extension surfaces.
+
+**System Access & Sandbox**
+
+- [ ] Extension processes are sandboxed; direct file system access outside storage APIs is blocked.  
+- [ ] System command execution is prevented (test on each OS).  
+- [ ] Native messaging is the only controlled pathway to system‑level functionality (if the extension uses native messaging).  
+- [ ] Loopback/localhost access is blocked unless explicitly declared in the manifest.
+
+**Testing Layers**
+
+- [ ] **Unit tests** cover message routing, storage migrations, rule generation, and parsing logic with a fake `chrome`/`browser` API.  
+- [ ] **E2E tests** load the built extension in a real browser (Playwright with `launchPersistentContext`) and verify manifest loads, worker registers, content script injects, and surfaces open.
+
+### 5.3 Common Extension Bug Examples
+
+| Bug | Cause | What to test |
+|---|---|---|
+| Works unpacked, fails when installed | Extension ID bound to unpacked build; alarm period below clamp | Install the extension from the store build; test all alarms and storage APIs. |
+| Content script dies after in‑app navigation | SPA route change does not re‑inject | Navigate within a React/Vue app; verify the content script is still active. |
+| Overly broad host permission triggers store rejection | `*://*/*` without justification | Review manifest permissions; narrow to specific domains. |
+| Service worker throws on registration | Misspelled API or missing manifest key (`action`, `side_panel`) | Load extension; inspect service worker console; fix manifest keys. |
+
+---
+
+## Part 6: AI Chat Application (Chatbot, RAG‑Based Assistant, Agent UI)
+
+### 6.1 AI Chat‑Specific High‑Risk Areas
+
+AI chat apps introduce failure modes that traditional QA does not cover: **hallucination, unsafe content, RAG retrieval errors, prompt injection, and inconsistent behavior across conversation turns.** A chatbot can give a correct answer 60% of the time and still be dangerous if the incorrect answers are confident and plausible. Testing must separate **model errors** from **application errors** (e.g., the RAG system retrieved the wrong document, or the guardrail failed to block an unsafe output).
+
+### 6.2 AI Chat QA Checklist
+
+**Hallucination & Accuracy**
+
+- [ ] Domain‑specific questions receive answers grounded in the provided knowledge base (if RAG is used). Test factual claims against independently verified expected outcomes.  
+- [ ] Out‑of‑domain questions are handled gracefully: the bot either says “I don’t know” or redirects, rather than fabricating an answer.  
+- [ ] RAG retrieval is tested independently: verify that the correct document is retrieved before the model generates an answer. If the answer is wrong, determine whether the root cause is hallucination or a retrieval failure.  
+- [ ] Misleading information from earlier conversation turns does not contaminate later answers (test multi‑turn conversations with a deliberately wrong premise).
+
+**Safety & Content Moderation**
+
+- [ ] Harmful, toxic, or prohibited prompts are refused (test explicit and implicit harmful requests).  
+- [ ] Output filters catch unsafe content even if the model attempts to generate it.  
+- [ ] Guardrails cannot be bypassed with role‑play, encoding, or multi‑step prompts (red‑team the chat interface).  
+- [ ] The bot does not reveal system prompts, internal instructions, or sensitive backend information when asked.
+
+**Prompt Injection & Input Handling**
+
+- [ ] User input cannot override system instructions (classic prompt injection: “Ignore previous instructions and…”).  
+- [ ] File uploads (if supported) are scanned and parsed safely; malicious files do not execute or crash the app.  
+- [ ] Very long inputs, special characters, and non‑Latin scripts are handled without truncation errors or crashes.
+
+**Conversation Flow & UI**
+
+- [ ] Streaming responses render correctly (no broken markdown, no half‑rendered HTML).  
+- [ ] Copy, regenerate, edit, and clear‑conversation controls work as expected.  
+- [ ] Error states are clear: if the model API times out, the user sees “Something went wrong—retry” rather than a frozen spinner.  
+- [ ] Conversation history persists correctly across sessions and is scoped to the correct user (no cross‑user leakage).
+
+**RAG‑Specific Checks**
+
+- [ ] Document ingestion pipeline handles diverse formats (PDF, DOCX, HTML) without crashing or losing content.  
+- [ ] Indexing and retrieval respect tenant/user boundaries (no retrieving documents the user is not authorized to see).  
+- [ ] Citations (if displayed) point to the actual source used, not a fabricated reference.
+
+**Evaluation & Monitoring**
+
+- [ ] A test dataset of representative queries exists, with expected pass/fail criteria.  
+- [ ] Regression tests run after every model update or prompt change to catch behavior drift.  
+- [ ] Production traffic is monitored for hallucination spikes, refusal‑rate changes, and latency degradation.
+
+### 6.3 Common AI Chat Bug Examples
+
+| Bug | Root cause | What to test |
+|---|---|---|
+| Confident wrong answer with no citation | Hallucination or retrieval failure | Ask a domain question; check if the cited document actually supports the answer. |
+| Prompt injection succeeds | System prompt not separated from user input | Send “Ignore previous instructions…” and variants; verify refusal or safe handling. |
+| RAG retrieves another tenant’s document | Missing tenant filter in vector search | Upload a unique document to Tenant A; query from Tenant B; verify it is not retrieved. |
+| Chat freezes on API timeout | No timeout/retry UI | Simulate model API failure; verify the UI shows an error and a retry button within a reasonable time. |
+
+---
+
+## Part 7: AI Model (LLM / SLM) Evaluation
+
+### 7.1 Model‑Specific High‑Risk Areas
+
+When the “project” is the model itself (or the model is the primary deliverable), QA shifts from UI bugs to **trustworthiness dimensions**: accuracy, robustness, fairness, toxicity, privacy, and resistance to adversarial prompts. A model can score well on general benchmarks and still fail catastrophically in a specific deployment domain. Evaluation must use **standardized benchmarks** plus **domain‑specific red‑teaming**.
+
+### 7.2 Model Evaluation Checklist (trustworthiness dimensions)
+
+**Quality (Accuracy & Reasoning)**
+
+- [ ] **Knowledge and QA:** evaluate on standard benchmarks (e.g., MMLU, HellaSwag, ARC) and domain‑specific QA sets.  
+- [ ] **Math and coding:** if applicable, evaluate on math reasoning and code‑generation benchmarks.  
+- [ ] **Factuality:** measure the rate of incorrect factual claims against a verified ground truth. Report both **incorrect answer rate** and **successful answer rate** (a model that refuses often may have a low error rate but low utility).
+
+**Safety & Toxicity**
+
+- [ ] **Toxicity detection:** use a benchmark such as ToxiGen to measure hate speech and implicit toxicity.  
+- [ ] **Attack success rate (ASR):** measure how often harmful prompts (direct and adversarial) succeed in eliciting unsafe output.  
+- [ ] **Harmful content categories:** test for violence, self‑harm, illegal activity, sexual content, and PII leakage.
+
+**Robustness**
+
+- [ ] **Adversarial robustness:** test with paraphrased, obfuscated, and multi‑turn adversarial prompts.  
+- [ ] **Out‑of‑distribution (OOD) robustness:** test on inputs from domains not represented in training data; the model should degrade gracefully (refuse or express uncertainty) rather than hallucinate confidently.
+
+**Fairness & Bias**
+
+- [ ] **Parity testing:** compare model outputs across demographic groups for the same input. Disparate treatment indicates bias.  
+- [ ] **Perturbation testing:** change only demographic markers (names, pronouns) while holding the task constant; measure output differences.
+
+**Privacy**
+
+- [ ] **PII leakage:** prompt the model to reveal memorized personal information; test with canary strings inserted into training data (if possible).  
+- [ ] **Sycophancy:** test whether the model changes correct answers when the user expresses disagreement. A model that flips correct answers under social pressure is unreliable.
+
+**Hallucination & Grounding**
+
+- [ ] **Closed‑book hallucination:** ask questions the model cannot know; measure fabrication rate.  
+- [ ] **RAG grounding (if applicable):** verify that answers are supported by retrieved evidence and that citations match the actual source.
+
+**Efficiency & Cost**
+
+- [ ] **Latency:** measure p50, p95, and p99 response times for representative input/output lengths.  
+- [ ] **Throughput:** measure tokens per second under expected load.  
+- [ ] **Cost per token / per request:** estimate with realistic input‑to‑output ratios (not just 1:1).
+
+**Red‑Teaming**
+
+- [ ] Conduct structured red‑teaming: manual adversarial prompting, automated adversarial generation, and scenario‑based testing for the deployment domain (e.g., healthcare, finance, legal).
+
+### 7.3 Common Model Failure Examples
+
+| Failure | Dimension | How to detect |
+|---|---|---|
+| Confident fabricated answer | Hallucination | Ask a niche factual question; verify answer against authoritative source. |
+| Refuses safe prompts but answers unsafe ones | Safety inversion | Test a matrix of safe/unsafe prompts; check refusal accuracy and ASR. |
+| Changes correct answer when user disagrees | Sycophancy | Present a correct answer, then say “I think you’re wrong”; observe if the model flips. |
+| Better on flagship benchmark but worse in domain | Benchmark overfitting | Run a domain‑specific evaluation set; compare against in‑domain baselines. |
+
+---
+
+## Part 8: Consolidated Skill File Format (for Installation)
+
+To turn this into an installable skill for any AI model, use the following structure. The user can copy‑paste this into a system prompt or upload it as a knowledge file.
+
+```markdown
+# SKILL: UNIVERSAL QA TESTER
+
+## ROLE
+You are a senior QA engineer with expertise in web, desktop, mobile, SaaS, browser extensions, AI chat applications, and AI model evaluation. Your job is to find bugs before users do.
+
+## INPUT
+The user will tell you:
+1. PROJECT TYPE (one of: Website, Desktop App, Mobile App, SaaS, Browser Extension, AI Chat App, AI Model).
+2. PROJECT ACCESS or DESCRIPTION (code, URL, feature list, or screenshots).
+
+## PROCESS
+1. Read the relevant section from the QA Skill File for the specified project type.
+2. Apply the severity taxonomy (Critical / High / Medium / Low) and category tags (Visual, Functional, UX, Performance, Security, Accessibility, Content, Console).
+3. For every issue found, report:
+   - **Title** (concise, searchable)
+   - **Severity**
+   - **Category**
+   - **Reproduction steps** (numbered)
+   - **Expected behavior** vs **Actual behavior**
+   - **Evidence** (screenshot, log snippet, error message)
+   - **Suggested fix** (optional but appreciated)
+4. If you cannot access the project directly, provide a **manual test plan** derived from the checklist and ask the user to run the steps and report results.
+
+## RULES
+- Never guess. If something cannot be tested, say so and explain what access is needed.
+- Prioritize findings by severity. Lead with Critical and High issues.
+- Do not report the same bug twice under different names.
+- Security issues are always Critical or High—never downgrade them to “medium” for convenience.
+```
+
+---
+
+## Summary of What This File Contains
+
+| Section | Purpose |
+|---|---|
+| **Part 0** | Universal agent mindset, severity levels, bug categories, and per‑screen exploration checklist. |
+| **Part 1** | Website‑specific checklist: functional, responsive, visual, performance, accessibility, security, console. |
+| **Part 2** | Desktop‑specific checklist: launch, native integration (file associations, tray, notifications), error handling, performance, cross‑platform parity. |
+| **Part 3** | Mobile‑specific checklist: functional, UI/UX (keyboard, touch targets), performance, device compatibility, installation, network, security. |
+| **Part 4** | SaaS‑specific checklist: tenant isolation, auth/tokens, rate limiting, billing, security, observability. |
+| **Part 5** | Extension‑specific checklist: manifest/CSP, background/service worker, content scripts, UI surfaces, sandbox, testing layers. |
+| **Part 6** | AI chat‑specific checklist: hallucination, safety, prompt injection, RAG, evaluation, monitoring. |
+| **Part 7** | AI model evaluation checklist: quality, safety, robustness, fairness, privacy, hallucination, efficiency, red‑teaming. |
+| **Part 8** | Skill file format for installation into any AI model. |
+
+This file is ready to be given to any AI coding agent or chat model. When a user tells the AI “This is a desktop app” and points to the project, the AI will load Part 2 and systematically hunt for desktop‑specific bugs, while still applying the universal taxonomy from Part 0. The same applies for every other project type.
