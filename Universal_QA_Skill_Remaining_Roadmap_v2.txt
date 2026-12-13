@@ -1,0 +1,55 @@
+Stage 05: Cross-Validation and Refinement
+[ d] 05.04 Bounded Claim Review and Quarantine Closure
+[ d] 05.05 Empirical Statistics and Numerical Thresholds
+[ d] 05.06 Official Standards and Documentation Baseline
+[ d] 05.07 Unsupported Knowledge Quarantine and Conflict Resolution
+[ d] 05.08 Cross-Model Requirements and Capability Matrix
+[ d] 05.10 Final Refinement Integrity Audit
+[ d] 05.11 Freeze Refined Research Checkpoint
+
+Stage 06: Master Software Defect Encyclopedia
+[ 6] 06.01 Defect Taxonomy and Canonical Entry Schema
+[ ] 06.02 Universal and Client-Platform Defect Library
+[ ] 06.03 SaaS, Backend, Infrastructure and Other Software Defects
+[ ] 06.04 AI Defects and Encyclopedia Assembly
+
+Stage 07: Master QA Testing Knowledge Base
+[ ] 07.01 Audit Workflow, Intake and Feature Coverage
+[ ] 07.02 Universal and Platform Testing Procedures
+[ ] 07.03 Advanced Testing Procedures
+[ ] 07.04 Reporting, Evidence, Checkpoints and Knowledge Assembly
+
+Stage 08: Knowledge Base Validation
+[ ] 08.01 Schema, Provenance and Consistency Checks
+[ ] 08.02 Scenario-Based Knowledge Evaluation
+[ ] 08.03 Corrections and Knowledge Release Baseline
+
+Stage 09: Skill Architecture and Planning
+[ ] 09.01 Requirements, Scope and User Experience
+[ ] 09.02 Skill Package Architecture and Routing
+[ ] 09.03 Security, Engineering and Portability Standards
+[ ] 09.04 Implementation Baseline and Development Prompts
+
+Stage 10: Actual Skill Development
+[ ] 10.01 Repository Initialization and Documentation Integration
+[ ] 10.02 Core SKILL.md and Invocation Workflow
+[ ] 10.03 Project Detection and Applicability Routing
+[ ] 10.04 Universal QA Module
+[ ] 10.05 Web, Desktop, Mobile, Extension and Plugin Modules
+[ ] 10.06 SaaS, APIs, Databases and Other Project Modules
+[ ] 10.07 AI Application, Agent and Model Testing Modules
+[ ] 10.08 Evidence, Reporting and Coverage Engine
+[ ] 10.09 Audit Checkpoints, Tool Adapters and Safe Repair Workflow
+[ ] 10.10 Integration, Documentation and Release Candidate
+
+Stage 11: Testing and Cross-Model Compatibility
+[ ] 11.01 Controlled Test Corpus and Evaluation Harness
+[ ] 11.02 End-to-End Functional and QA Accuracy Testing
+[ ] 11.03 Native Skill Host Compatibility
+[ ] 11.04 Additional Model and Manual Fallback Compatibility
+[ ] 11.05 Fixes, Regression and Release Qualification
+
+Stage 12: Final Packaging and Distribution
+[ ] 12.01 Final Installable Skill Package
+[ ] 12.02 Installation, Usage and Troubleshooting Guide
+[ ] 12.03 Final Project Archive and Handoff
