@@ -9,9 +9,9 @@ Stage 05: Cross-Validation and Refinement
 
 Stage 06: Master Software Defect Encyclopedia
 [ 6] 06.01 Defect Taxonomy and Canonical Entry Schema
-[ ] 06.02 Universal and Client-Platform Defect Library
-[ ] 06.03 SaaS, Backend, Infrastructure and Other Software Defects
-[ ] 06.04 AI Defects and Encyclopedia Assembly
+[ d] 06.02 Universal and Client-Platform Defect Library
+[ d] 06.03 SaaS, Backend, Infrastructure and Other Software Defects
+[ d] 06.04 AI Defects and Encyclopedia Assembly
 
 Stage 07: Master QA Testing Knowledge Base
 [ ] 07.01 Audit Workflow, Intake and Feature Coverage
